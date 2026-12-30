@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>العبقري في الفيزياء</title>
+<style>
+body{font-family:Arial;margin:0;min-height:100vh;background:linear-gradient(rgba(2,6,23,.78),rgba(30,58,138,.72)),url('https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?w=1600') center/cover fixed}
+.topbar{background:rgba(2,6,23,.92);color:#facc15;padding:12px;font-size:20px;font-weight:bold;border-bottom:3px solid #facc15}
+.hero{height:170px;display:flex;align-items:center;justify-content:center}
+.hero h1{color:#fff;text-align:center;text-shadow:0 4px 20px #000;font-size:34px}
+.hero span{color:#facc15;font-size:22px}
+.card{background:rgba(255,255,255,.96);margin:14px;padding:18px;border-radius:20px;line-height:1.9;border:2px solid rgba(250,204,21,.7)}
+input,select,textarea{width:100%;padding:14px;border:2px solid #2563eb;border-radius:12px;box-sizing:border-box;font-size:16px;margin-top:8px}
+textarea{height:110px}
+button.main{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0;padding:13px;border-radius:12px;width:100%;font-size:16px;margin-top:8px;font-weight:bold}
+.icons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.icon{padding:24px 10px;border-radius:18px;text-align:center;color:#fff;font-weight:bold;font-size:20px}
+.big{font-size:50px;display:block}
+.chapter{background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff;padding:18px;border-radius:16px;margin-top:12px;font-weight:bold;text-align:center}
+.lesson{background:#dbeafe;padding:16px;border-radius:16px;margin-top:10px;font-weight:bold;text-align:center}
+.box{background:#f8fafc;border:2px solid #dbeafe;padding:14px;border-radius:14px;margin-top:12px;text-align:center}
+a.video{display:block;background:#dc2626;color:#fff;text-align:center;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:10px}
+img.lessonImg{width:100%;border-radius:14px;margin-top:12px;display:block;border:3px solid #facc15}
+#platform,#updateBox,#updateTools{display:none}
+</style></head><body>
+<div class="topbar">🧠 العبقري في الفيزياء</div>
+<div class="hero"><h1>🧠 العبقري في الفيزياء<br><span>✨ تانية بكالوريا ✨</span></h1></div>
+<div class="card" id="login"><h2>🔐 كود الدخول</h2>
+<input id="code" type="tel" placeholder="اكتب الكود" style="text-align:center">
+<button class="main" onclick="enter()">دخول ✅</button><p id="msg"></p></div>
+<div id="platform">
+<div class="card"><div class="icons">
+<div class="icon" style="background:linear-gradient(135deg,#dc2626,#f97316)" onclick="chapterList('videos')"><span class="big">🎥</span>فيديوهات الشرح</div>
+<div class="icon" style="background:linear-gradient(135deg,#ea580c,#facc15)" onclick="chapterList('training')"><span class="big">💪</span>تدريبات</div>
+<div class="icon" style="background:linear-gradient(135deg,#2563eb,#06b6d4)" onclick="chapterExplainList()"><span class="big">📚</span>شرح الفصول</div>
+<div class="icon" style="background:linear-gradient(135deg,#16a34a,#84cc16)" onclick="openUpdate()"><span class="big">🔄</span>تحديث</div>
+</div></div>
+<div class="card" id="updateBox"><h2>🔄 تحديث</h2>
+<div id="updateLock"><p><b>🔐 اكتب الرقم السري بتاع التحديث:</b></p>
+<input id="updateSecret" type="tel" placeholder="الرقم السري" style="text-align:center">
+<button class="main" onclick="unlockUpdate()">افتح التحديث 🔓</button><p id="secretMsg"></p></div>
+<div id="updateTools"><p><b>اختار الفصل والدرس:</b></p>
+<select id="upChapter" onchange="fillLessons()"></select><select id="upLesson"></select>
+<input id="upImages" type="file" accept="image/*" multiple>
+<button class="main" style="background:#16a34a" onclick="saveImages()">🖼️ ضيف الصور في شرح الفصل</button>
+<button class="main" style="background:#dc2626" onclick="removeFromUpdate()">🗑️ إزالة صور الدرس</button>
+<p id="imgMsg"></p><hr>
+<p><b>أو الزق كود التحديث الصغير هنا:</b></p>
+<textarea id="updateCode" placeholder="الزق كود التحديث هنا"></textarea>
+<button class="main" style="background:#16a34a" onclick="applyUpdate()">🔄 حدث دلوقتي</button>
+<p id="updateMsg"></p></div></div>
+<div class="card" id="content"><h2>أهلاً يا عبقري 👋</h2></div>
+</div>
+<script>
+var codes=['1010','2020','3030','4040','5050','6060','7070','8081','9090','1001'];
+var updateSecretCode='131980';
+var chapters=[
+{name:'الفصل الأول: الميكانيكا',lessons:['متجهات السرعة والسرعة النسبية','حركة المقذوفات الأفقية','حركة المقذوفات بزاوية','عزم القوة','اتزان القوى','الشغل والقدرة والكفاءة','كمية التحرك والدفع','حفظ كمية الحركة','التصادم المرن وغير المرن','الطاقة الميكانيكية','الحركة الدائرية','قوانين كبلر والجاذبية']},
+{name:'الفصل التاني: الموجات',lessons:['الحركة التوافقية البسيطة','البندول الزنبركي','البندول البسيط','الموجات الموقوفة','تداخل الصوت ودوبلر','انكسار الضوء','العدسات','الشق المزدوج']},
+{name:'الفصل التالت: الغازات والكهرباء الساكنة',lessons:['قانون بويل','قانون شارل','الغاز المثالي','قانون كولوم','المجال الكهربي','الجهد الكهربي','المكثف']},
+{name:'الفصل الرابع: التيار والمغناطيسية والكمية',lessons:['التيار والدوائر','قانونا كيرشوف','المجال المغناطيسي','الحث الكهرومغناطيسي','الطبيعة الكمية','الأشعة السينية','موجات المادة']}];
+var titles={videos:'🎥 فيديوهات الشرح',training:'💪 تدريبات'};
+var questions={
+'0-0':[
+{q:'اختر: سيارة A سرعتها 80 كم/س شرقًا، وسيارة B سرعتها 60 كم/س شرقًا، سرعة A بالنسبة لـ B؟',a:['140','20','60','80'],c:1,e:'نفس الاتجاه نطرح: 80-60=20 كم/س.'},
+{q:'اختر: قطاران عكس بعض، سرعتهما 90 و70 كم/س، السرعة النسبية؟',a:['20','160','90','70'],c:1,e:'عكس الاتجاه نجمع: 90+70=160 كم/س.'},
+{q:'مسألة: قارب سرعته في الماء الساكن 10 م/ث، وسرعة النهر 4 م/ث، سرعته مع التيار؟',a:['6','10','14','40'],c:2,e:'مع التيار نجمع: 10+4=14 م/ث.'},
+{q:'مسألة: نفس القارب سرعته ضد التيار؟',a:['14','6','10','4'],c:1,e:'ضد التيار نطرح: 10-4=6 م/ث.'},
+{q:'علل: السرعة النسبية لسيارتين بنفس السرعة والاتجاه صفر؟',a:['لأن المسافة بينهما ثابتة','لأن الكتلة صفر','لأن العجلة كبيرة','لأن الاحتكاك صفر'],c:0,e:'مفيش واحدة بتقرب من التانية.'},
+{q:'ماذا يحدث لو زادت سرعة النهر وبقت قد سرعة القارب وهو ضد التيار؟',a:['يتحرك أسرع','يقف بالنسبة للشاطئ','يرجع أسرع','تزيد سرعته'],c:1,e:'10-10=0 بالنسبة للشاطئ.'},
+{q:'مسألة: طائرة سرعتها 200 م/ث، والرياح معها 20 م/ث، سرعتها بالنسبة للأرض؟',a:['180','200','220','20'],c:2,e:'مع الرياح نجمع: 220 م/ث.'},
+{q:'مسألة: طائرة سرعتها 200 م/ث ضد رياح 20 م/ث، سرعتها بالنسبة للأرض؟',a:['220','180','200','0'],c:1,e:'ضد الرياح نطرح: 180 م/ث.'},
+{q:'اختر: جسم سرعته 30 م/ث شرقًا وآخر 40 م/ث شمالًا، مقدار السرعة النسبية؟',a:['70','10','50','1200'],c:2,e:'متعامدتين: جذر 900 زائد 1600 يساوي 50.'},
+{q:'مسألة: سيارة قطعت 120 كم في ساعتين، سرعتها؟',a:['30','60','120','240'],c:1,e:'120 على 2 تساوي 60 كم/س.'},
+{q:'علل: راكب القطار يشوف الشجرة بتتحرك لورا؟',a:['لأن الشجرة بتتحرك','بسبب السرعة النسبية','بسبب الجاذبية','بسبب الاحتكاك'],c:1,e:'بالنسبة للراكب المتحرك الشجرة تبدو متحركة عكسه.'},
+{q:'ماذا يحدث للسرعة النسبية لو الجسمين عكس بعض وزادت سرعة واحد؟',a:['تقل','تزيد','ثابتة','تبقى صفر'],c:1,e:'لأننا بنجمع السرعتين.'},
+{q:'مسألة: قارب عبر نهر عرضه 100 متر بسرعة عمودية 5 م/ث، زمن العبور؟',a:['5 ثواني','10 ثواني','20 ثانية','500 ثانية'],c:2,e:'100 على 5 يساوي 20 ثانية.'},
+{q:'اختر: وحدة السرعة النسبية؟',a:['متر','م/ث','نيوتن','جول'],c:1,e:'زي وحدة السرعة العادية.'},
+{q:'مسألة صعبة: سيارتان بينهما 300 كم وبيقربوا عكس بعض بسرعتي 80 و70 كم/س، يتقابلوا بعد؟',a:['ساعة','ساعتين','3 ساعات','5 ساعات'],c:1,e:'السرعة النسبية 150، والزمن 300 على 150 يساوي ساعتين.'}]
+};
+var currentQuestions=[],studentAnswers={};
+function el(id){return document.getElementById(id);}
+function enter(){var c=el('code').value.trim();
+if(codes.indexOf(c)>-1){el('login').style.display='none';el('platform').style.display='block';fillChapters();}
+else el('msg').innerText='❌ الكود غلط';}
+function fillChapters(){el('upChapter').innerHTML=chapters.map(function(ch,i){return '<option value="'+i+'">'+ch.name+'</option>';}).join('');fillLessons();}
+function fillLessons(){var ci=+el('upChapter').value;
+el('upLesson').innerHTML=chapters[ci].lessons.map(function(l,i){return '<option value="'+i+'">'+(i+1)+'- '+l+'</option>';}).join('');}
+function openUpdate(){var b=el('updateBox');b.style.display=b.style.display==='block'?'none':'block';window.scrollTo(0,500);}
+function unlockUpdate(){if(el('updateSecret').value.trim()===updateSecretCode){
+el('updateLock').style.display='none';el('updateTools').style.display='block';
+}else el('secretMsg').innerText='❌ الرقم السري غلط';}
+function dbOpen(){return new Promise(function(res,rej){var r=indexedDB.open('geniusImagesDB',1);
+r.onupgradeneeded=function(){r.result.createObjectStore('images');};
+r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
+async function saveImages(){var files=Array.from(el('upImages').files);
+if(!files.length){el('imgMsg').innerText='❌ اختار الصور الأول';return;}
+var k=el('upChapter').value+'-'+el('upLesson').value,old=await getImages(k),db=await dbOpen();
+var tx=db.transaction('images','readwrite');tx.objectStore('images').put(old.concat(files),k);
+tx.oncomplete=function(){el('imgMsg').innerText='✅ اتضافت '+files.length+' صور زي ما هي';};}
+async function getImages(k){var db=await dbOpen();return new Promise(function(res){
+var rq=db.transaction('images').objectStore('images').get(k);
+rq.onsuccess=function(){res(rq.result||[]);};rq.onerror=function(){res([]);};});}
+function getPages(){try{return JSON.parse(localStorage.getItem('geniusPages')||'{}');}catch(e){return{};}}
+function applyUpdate(){try{var u=JSON.parse(el('updateCode').value.trim()),pages=getPages();
+if(u.pages){for(var k in u.pages)pages[k]=u.pages[k];}
+if(u.questions){for(var qk in u.questions)questions[qk]=u.questions[qk];}
+localStorage.setItem('geniusPages',JSON.stringify(pages));
+el('updateMsg').innerText='✅ اتضاف التحديث';
+}catch(e){el('updateMsg').innerText='❌ الكود مش مظبوط، انسخه كله';}}
+async function removeFromUpdate(){var ci=el('upChapter').value,li=el('upLesson').value,name=chapters[ci].lessons[li];
+if(!confirm('متأكد؟ هتمسح صور درس: '+name))return;
+var db=await dbOpen(),tx=db.transaction('images','readwrite');
+tx.objectStore('images').delete(ci+'-'+li);
+tx.oncomplete=function(){el('imgMsg').innerText='🗑️ اتمسحت صور درس: '+name;};}
+function chapterList(type){var h='<h2>'+titles[type]+'</h2>';
+chapters.forEach(function(ch,ci){h+='<div class="chapter" onclick="lessonList(\''+type+'\','+ci+')">'+ch.name+'</div>';});
+el('content').innerHTML=h;window.scrollTo(0,500);}
+function lessonList(type,ci){var h='<h2>'+titles[type]+'</h2><h3>'+chapters[ci].name+'</h3>';
+chapters[ci].lessons.forEach(function(l,li){h+='<div class="lesson" onclick="openLesson(\''+type+'\','+ci+','+li+')">'+(li+1)+'- '+l+'</div>';});
+el('content').innerHTML=h;window.scrollTo(0,500);}
+function openLesson(type,ci,li){var name=chapters[ci].lessons[li];
+var h='<h2>'+titles[type]+'</h2><h3>'+name+'</h3>';
+if(type==='videos'){
+var q=encodeURIComponent('شرح '+name+' فيزياء تانية ثانوي');
+h+='<div class="box">🎥 دوس على الزرار وشوف فيديو شرح الدرس</div>';
+h+='<a class="video" target="_blank" href="https://www.youtube.com/results?search_query='+q+'">▶️ شغل فيديو الشرح</a>';
+}else{
+currentQuestions=questions[ci+'-'+li]||[];studentAnswers={};
+if(!currentQuestions.length)h+='<div class="box">💪 أسئلة الدرس ده هتتضاف قريب</div>';
+else{
+currentQuestions.forEach(function(item,qi){
+h+='<div class="box"><b>'+(qi+1)+'- '+item.q+'</b>';
+item.a.forEach(function(ans,ai){
+h+='<div class="lesson" id="ans-'+qi+'-'+ai+'" onclick="chooseAnswer('+qi+','+ai+')">'+ans+'</div>';});
+h+='<p id="explain-'+qi+'"></p></div>';});
+h+='<button class="main" style="background:#16a34a" onclick="correctNow()">✅ صحح الآن</button>';
+h+='<div class="box" id="result"></div>';
+}}
+el('content').innerHTML=h;window.scrollTo(0,500);}
+function chooseAnswer(qi,ai){studentAnswers[qi]=ai;
+currentQuestions[qi].a.forEach(function(x,i){
+el('ans-'+qi+'-'+i).style.background=i===ai?'#fde68a':'#dbeafe';});}
+function correctNow(){var score=0;
+currentQuestions.forEach(function(item,qi){
+var chosen=studentAnswers[qi];if(chosen===item.c)score++;
+item.a.forEach(function(x,ai){var d=el('ans-'+qi+'-'+ai);
+if(ai===item.c)d.style.background='#bbf7d0';
+else if(ai===chosen)d.style.background='#fecaca';
+else d.style.background='#dbeafe';});
+el('explain-'+qi).innerHTML=(chosen===item.c?'✅ صح':'❌ غلط، الإجابة الصح: <b>'+item.a[item.c]+'</b>')+'<br>💡 التفسير: '+item.e;});
+el('result').innerHTML='<h2>🏆 درجتك: '+score+' من '+currentQuestions.length+'</h2>';
+window.scrollTo(0,document.body.scrollHeight);}
+function chapterExplainList(){
+var names=['الفصل الأول شرح كامل','الفصل التاني شرح كامل','الفصل التالت شرح كامل','الفصل الرابع شرح كامل'];
+var h='<h2>📚 شرح الفصول</h2>';
+names.forEach(function(n,ci){h+='<div class="chapter" onclick="fullChapter('+ci+')">'+n+'</div>';});
+el('content').innerHTML=h;window.scrollTo(0,500);}
+async function fullChapter(ci){
+var names=['الفصل الأول شرح كامل','الفصل التاني شرح كامل','الفصل التالت شرح كامل','الفصل الرابع شرح كامل'];
+var h='<h2>📚 '+names[ci]+'</h2><h3>'+chapters[ci].name+'</h3>';
+el('content').innerHTML=h+'<p>جاري تحميل الصور...</p>';
+for(var li=0;li<chapters[ci].lessons.length;li++){
+h+='<div class="box"><h3>'+(li+1)+'- '+chapters[ci].lessons[li]+'</h3>';
+var imgs=await getImages(ci+'-'+li);
+if(imgs.length){imgs.forEach(function(f){h+='<img class="lessonImg" src="'+URL.createObjectURL(f)+'">';});}
+else h+='<p>لسه مفيش صور للدرس ده</p>';
+h+='</div>';}
+el('content').innerHTML=h;window.scrollTo(0,500);}
+</script></body></html>
